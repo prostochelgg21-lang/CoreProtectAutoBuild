@@ -26,7 +26,8 @@ jobs:
 
       - name: Patch 26.4.1 support
         run: |
-          sed -i 's/"26\.4"/"26.4", "26.4.1"/g' src/main/java/net/coreprotect/config/ConfigHandler.java
+          sed -n '140,150p' src/main/java/net/coreprotect/config/ConfigHandler.java
+          sed -i 's/"26\.4"/"26.4.1"/g' src/main/java/net/coreprotect/config/ConfigHandler.java
 
       - name: Build with Maven
         run: mvn clean package -DskipTests
